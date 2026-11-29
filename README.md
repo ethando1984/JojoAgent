@@ -4,10 +4,13 @@
 
 | Platform | Status | Download |
 | :--- | :--- | :--- |
-| **macOS** 12+ (Apple Silicon and Intel) | Stable, `v2.7.1` | [Latest release](https://github.com/ethando1984/JojoAgent/releases/latest) |
-| **Windows** 10 / 11 (64-bit) | **Preview** | [Windows preview release](https://github.com/ethando1984/JojoAgent/releases/tag/v2.7.1-windows-preview) |
+| **macOS** 12+ (Apple Silicon and Intel) | Stable, `v2.7.2` | [Latest release](https://github.com/ethando1984/JojoAgent/releases/latest) |
+| **Windows** 10 / 11 (64-bit) | **Preview** | [Windows preview release](https://github.com/ethando1984/JojoAgent/releases/tag/v2.7.2-windows-preview) |
 
-## ✨ What's new in v2.7.1: voice calls with jojo-voice
+## ✨ What's new in v2.7.2: a fresh build, no new features
+- **No change in what the app does.** v2.7.2 is a rebuild of the same app as v2.7.1, published as a new version so everyone is on one build. If you are on v2.7.1 there is nothing you need to update.
+
+### v2.7.1: voice calls with jojo-voice
 - **Voice calls with the jojo-voice model.** When the voice model chosen for JojoAgent (on the Hub, or in the app's settings) is **jojo-voice**, a call now works: before, it failed at once. JojoAgent asks the jojo server which kind of call each voice model needs, instead of guessing from its name. With jojo-voice the call runs over the Hub's own address (no extra network ports), and jojo can still use JojoAgent's tools in the call: look at your screen, open websites and apps, and the others you allowed. Talking over jojo's answer stops it.
 
 > Needs the current jojo server and Hub.
@@ -132,7 +135,7 @@ Earlier: **v2.1.0** added operating apps through their accessibility tree (`desk
 **Requirements:** Windows 10 (version 2004 or later) or Windows 11, 64-bit (x64). A microphone for voice calls.
 
 ### Option 1: the installer (recommended)
-1. Download **`JojoAgent-windows-x64-v2.7.1-preview-Setup.exe`** from the [**Windows preview release**](https://github.com/ethando1984/JojoAgent/releases/tag/v2.7.1-windows-preview).
+1. Download **`JojoAgent-windows-x64-v2.7.2-preview-Setup.exe`** from the [**Windows preview release**](https://github.com/ethando1984/JojoAgent/releases/tag/v2.7.2-windows-preview).
 2. Run it. Because the preview is not code-signed, Windows SmartScreen shows a warning: choose **More info → Run anyway**.
 3. Follow the installer. It installs for your Windows account only (no administrator prompt), adds a Start menu shortcut, and installs Microsoft Edge WebView2 Runtime if your PC does not have it.
 4. JojoAgent starts with an icon in the system tray (near the clock) and the **jojo** orb at the bottom-right of the screen.
@@ -140,7 +143,7 @@ Earlier: **v2.1.0** added operating apps through their accessibility tree (`desk
 To remove it: **Settings → Apps → Installed apps → JojoAgent → Uninstall**.
 
 ### Option 2: portable `.zip`
-Download **`JojoAgent-windows-x64-v2.7.1-preview.zip`**, unzip it anywhere and run **`JojoAgent.exe`**. This needs Microsoft Edge WebView2 Runtime, which Windows 11 and most Windows 10 PCs already have.
+Download **`JojoAgent-windows-x64-v2.7.2-preview.zip`**, unzip it anywhere and run **`JojoAgent.exe`**. This needs Microsoft Edge WebView2 Runtime, which Windows 11 and most Windows 10 PCs already have.
 
 ### What is different on Windows
 - **Tray icon instead of the menu bar:** left-click the tray icon to open the chat, right-click it for the menu. The global shortcut is **`Ctrl+Alt+J`**.
