@@ -1665,6 +1665,10 @@ window.aiHubCaptionScreen = function(customPrompt) {
 
 // ─── Voice Model Resolution: GET /gateway-api/v1/models?modality=voice ──────
 let resolvedModelCache = null;
+// Fallback when the gateway does not say which protocol a voice model speaks (voice_api)
+function voiceApiFromName(m) {
+  return /^gpt-live/i.test(m) ? 'live' : /gemini/i.test(m) ? 'gemini' : /^jojo/i.test(m) ? 'jojo' : 'realtime';
+}
 async function resolveVoiceModel() {
   if (resolvedModelCache) return resolvedModelCache;
   if (config.model && config.model.trim()) {
@@ -1680,7 +1684,7 @@ async function resolveVoiceModel() {
     } catch (err) {
       if (err?.status === 401 || err?.status === 403) throw err;
     }
-    return { id: m, voiceApi: /^gpt-live/i.test(m) ? 'live' : /gemini/i.test(m) ? 'gemini' : /^jojo/i.test(m) ? 'jojo' : 'realtime' };
+    return { id: m, voiceApi: voiceApiFromName(m) };
   }
   try {
     const res = await httpRequest(endpointUrl(VOICE_MODELS_PATH), { method: 'GET' });
@@ -1691,7 +1695,7 @@ async function resolveVoiceModel() {
     const pool = ready.length ? ready : voiceModels;
     const chosen = pool.find(m => /^gpt-live/i.test(m.id)) || pool[0];
     if (chosen?.id) {
-      const api = chosen.voice_api || (/^gpt-live/i.test(chosen.id) ? 'live' : 'realtime');
+      const api = chosen.voice_api || voiceApiFromName(chosen.id);
       resolvedModelCache = { id: chosen.id, voiceApi: api };
       return resolvedModelCache;
     }
