@@ -4,10 +4,17 @@
 
 | Platform | Status | Download |
 | :--- | :--- | :--- |
-| **macOS** 12+ (Apple Silicon and Intel) | Stable, `v2.7.3` | [Latest release](https://github.com/ethando1984/JojoAgent/releases/latest) |
-| **Windows** 10 / 11 (64-bit) | **Preview** | [Windows preview release](https://github.com/ethando1984/JojoAgent/releases/tag/v2.7.3-windows-preview) |
+| **macOS** 12+ (Apple Silicon and Intel) | Stable, `v2.7.4` | [Latest release](https://github.com/ethando1984/JojoAgent/releases/latest) |
+| **Windows** 10 / 11 (64-bit) | **Preview** | [Windows preview release](https://github.com/ethando1984/JojoAgent/releases/tag/v2.7.4-windows-preview) |
 
-## ✨ What's new in v2.7.3: no more "token expired" after a night away
+## ✨ What's new in v2.7.4: approve Operations steps by chat or voice
+- **Steps waiting for you, without opening the Hub.** When a process on the Hub's Operations page waits for you to approve, reject or write a step's result, ask jojo: *"có việc gì chờ tôi duyệt không?"* (what is waiting for me?). jojo lists the steps (process, step, what it asks) and can then approve one, reject it with a note saying why, or hand in the result you dictate, in chat or in a voice call.
+- **You stay in charge.** jojo only decides when you say which decision for which step. Every decision opens the Allow / Deny dialog with the step's real name and your note, and a rejection needs a note. A command from the Hub's remote control can list steps but never decide one. It is hidden in a child's protected mode. It runs as your own account, so the Hub still decides who may act on a step. macOS and Windows.
+- **In voice calls,** this took the place of listing reminders (calls can carry only so many tools). Listing reminders still works in chat.
+
+> Needs the current Hub (Operations person steps).
+
+### v2.7.3: no more "token expired" after a night away
 - **Your sign-in stays valid.** Signing in with a username and password gives JojoAgent a session that lasts 8 hours. Before, it was never renewed, so after a night with the computer asleep every call and chat failed with *"Token jojo không hợp lệ hoặc hết hạn (HTTP 401)"* until you signed in again. Now JojoAgent renews the session itself: before it runs out (checked every 15 minutes, when the app starts and when the computer wakes up), and, if the computer was off or asleep past the end, from the expired session (up to 30 days later). A request that still gets a 401 is renewed and sent once more.
 - You still have to sign in again after you change your password, if the account is deactivated, or if the app was not used for more than 30 days. API keys (`sk-…`) are not affected. macOS and Windows.
 
@@ -141,7 +148,7 @@ Earlier: **v2.1.0** added operating apps through their accessibility tree (`desk
 **Requirements:** Windows 10 (version 2004 or later) or Windows 11, 64-bit (x64). A microphone for voice calls.
 
 ### Option 1: the installer (recommended)
-1. Download **`JojoAgent-windows-x64-v2.7.3-preview-Setup.exe`** from the [**Windows preview release**](https://github.com/ethando1984/JojoAgent/releases/tag/v2.7.3-windows-preview).
+1. Download **`JojoAgent-windows-x64-v2.7.4-preview-Setup.exe`** from the [**Windows preview release**](https://github.com/ethando1984/JojoAgent/releases/tag/v2.7.4-windows-preview).
 2. Run it. Because the preview is not code-signed, Windows SmartScreen shows a warning: choose **More info → Run anyway**.
 3. Follow the installer. It installs for your Windows account only (no administrator prompt), adds a Start menu shortcut, and installs Microsoft Edge WebView2 Runtime if your PC does not have it.
 4. JojoAgent starts with an icon in the system tray (near the clock) and the **jojo** orb at the bottom-right of the screen.
@@ -149,7 +156,7 @@ Earlier: **v2.1.0** added operating apps through their accessibility tree (`desk
 To remove it: **Settings → Apps → Installed apps → JojoAgent → Uninstall**.
 
 ### Option 2: portable `.zip`
-Download **`JojoAgent-windows-x64-v2.7.3-preview.zip`**, unzip it anywhere and run **`JojoAgent.exe`**. This needs Microsoft Edge WebView2 Runtime, which Windows 11 and most Windows 10 PCs already have.
+Download **`JojoAgent-windows-x64-v2.7.4-preview.zip`**, unzip it anywhere and run **`JojoAgent.exe`**. This needs Microsoft Edge WebView2 Runtime, which Windows 11 and most Windows 10 PCs already have.
 
 ### What is different on Windows
 - **Tray icon instead of the menu bar:** left-click the tray icon to open the chat, right-click it for the menu. The global shortcut is **`Ctrl+Alt+J`**.
@@ -177,10 +184,10 @@ The steps below describe the macOS app. On Windows the same features are reached
 
 **Jojo can call tools** when you ask (the chat shows *“Đang dùng công cụ: …”* (Using tool: …) and a 🔧 label):
 - *Runs by itself (read-only):* capture and analyse the screen, get the date and time, read the clipboard, see which app you were using, get system information.
-- *Always asks you first (Allow / Deny):* open a web page, open an app, read a text file (only in Desktop / Documents / Downloads), create or overwrite a file (only in `~/Documents/JojoAgent`), add a calendar event, add a reminder, list the next 7 days of your calendar, list unfinished reminders.
+- *Always asks you first (Allow / Deny):* open a web page, open an app, read a text file (only in Desktop / Documents / Downloads), create or overwrite a file (only in `~/Documents/JojoAgent`), add a calendar event, add a reminder, list the next 7 days of your calendar, list unfinished reminders, approve / reject / hand in an Operations step waiting for you on the Hub.
 - *Operate apps (same session as the mouse and keyboard):* `desktop_list_apps`, `desktop_snapshot` (read an app's interface; big apps first as an outline), `desktop_find` (find a button, field or menu item by name), `desktop_action` (click, type, set a value, select an option, check / uncheck, expand, scroll… on one control). jojo prefers these and verifies each step with a fresh snapshot. What it reads from an app is sent to the jojo server as part of the conversation and treated as data, never as instructions. On macOS this uses the same **Accessibility** permission (if System Settings also lists `agent-desktop`, turn it on too). On Windows it cannot act on windows that run as administrator, and a minimized window cannot be read.
 - *Mouse and keyboard control (one Allow opens a 5-minute session):* `click_on_screen`, `type_text`, `press_key`, `scroll_screen`. jojo looks at a fresh screenshot to find what to click, never types into password fields, and is limited to 30 actions per minute. **Press `Esc` at any time to stop.** On macOS this needs JojoAgent enabled under **System Settings › Privacy & Security › Accessibility**; on Windows it cannot act on windows that run as administrator.
-- **During a voice call** jojo can also use the calendar, reminders, open apps / web pages and get the date and time, through the same Allow / Deny dialog (you approve with a click). With the gpt-live model this needs an up-to-date gateway server.
+- **During a voice call** jojo can also use the calendar, add reminders, list and decide your Operations steps, open apps / web pages and get the date and time, through the same Allow / Deny dialog (you approve with a click). With the gpt-live model this needs an up-to-date gateway server.
 
 ### 1. Sign in / first-time setup
 1. When the app opens, the **JojoAgent** **◉** icon appears in the menu bar (top right of the screen) and the **jojo** orb at the bottom of the screen.
