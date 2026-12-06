@@ -523,6 +523,9 @@ const AUTH_LOGIN_PATH = '/gateway-api/api/auth/login';
 const screenAnalysisModel = () => (typeof config?.screenModel === 'string' && config.screenModel.trim()) || 'auto';
 const INPUT_TRANSCRIPTION_MODEL = 'gpt-4o-mini-transcribe';
 const DEFAULT_DELEGATE_MODEL = 'gpt-6-luna';
+// jojo's default voice: a soft, gentle female voice (OpenAI Realtime: shimmer, Gemini Live: Aoede).
+// jojo-voice calls use the server's TTS voice (TTS_VOICE / TTS_INSTRUCTIONS of jojo-voice).
+const JOJO_VOICE = { realtime: 'shimmer', gemini: 'Aoede' };
 const DEFAULT_OPENING = 'You are jojo, a helpful voice assistant. Greet the user warmly ("jojo xin chào, hello, こんにちは, 안녕하세요 ...") and ask how you can help.';
 const SCREEN_INSTRUCTIONS = 'Your name is jojo, a voice and vision assistant on macOS. You have direct built-in screen capture capability. Whenever the user asks by voice to capture, view, look at, read, check, or analyze their screen (e.g., "chụp màn hình", "xem màn hình", "trên màn hình có gì", "đọc màn hình", "take a screenshot"), DO NOT say you cannot see the screen or ask them to upload an image. The app automatically captures the screen, analyzes it with model "auto", and provides the result for you to answer directly.';
 const DELEGATE_SCREEN_INSTRUCTIONS = 'You are jojo running inside the macOS desktop app with built-in screen capture (model "auto"). Whenever the user asks to capture, view, read, check, or analyze anything on their screen ("chụp màn hình", "xem màn hình", "trên màn hình có gì", "đọc màn hình", "kiểm tra màn hình", etc.), call the `browser_look` tool immediately to capture and inspect the user\'s macOS screen, then answer concisely in Vietnamese. Never tell the user to upload a screenshot manually.';
@@ -2601,7 +2604,7 @@ async function startCall() {
       const session = await httpRequest(endpointUrl(GEMINI_SESSIONS_PATH), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: { model: activeModelName, instructions: `${SCREEN_INSTRUCTIONS}${actionInstructions}` },
+        body: { model: activeModelName, instructions: `${SCREEN_INSTRUCTIONS}${actionInstructions}`, voice: JOJO_VOICE.gemini },
       });
       if (mySession !== callSessionId) return;
       const setup = { ...session.setup };
@@ -2721,6 +2724,7 @@ async function startCall() {
     const answer = await openRealtimeCall({
       model: activeModelName,
       sdp: offer.sdp || '',
+      voice: JOJO_VOICE.realtime,
       instructions: isLive
         ? `${SCREEN_INSTRUCTIONS}${actionInstructions}\n\nAt the very start of the conversation: ${DEFAULT_OPENING}`
         : `${SCREEN_INSTRUCTIONS}${actionInstructions}`,

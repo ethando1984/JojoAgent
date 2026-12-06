@@ -7,7 +7,12 @@
 | **macOS** 12+ (Apple Silicon and Intel) | Stable, `v2.7.4` | [Latest release](https://github.com/ethando1984/JojoAgent/releases/latest) |
 | **Windows** 10 / 11 (64-bit) | **Preview** | [Windows preview release](https://github.com/ethando1984/JojoAgent/releases/tag/v2.7.4-windows-preview) |
 
-## ✨ What's new in v2.7.4: approve Operations steps by chat or voice
+## ✨ What's new in v2.7.5: jojo's gentle voice
+- **A soft, gentle female voice by default.** Voice calls now ask for a calm, warm female voice: *shimmer* on OpenAI Realtime models and *Aoede* on Gemini Live. Calls through jojo-voice use the voice your Hub sets (also soft and gentle on the current Hub). macOS and Windows.
+
+> Also new: JoJo for Android has its own download (`JoJo-android.apk`, early preview, side-load), with JoJo Guardian family protection.
+
+### v2.7.4: approve Operations steps by chat or voice
 - **Steps waiting for you, without opening the Hub.** When a process on the Hub's Operations page waits for you to approve, reject or write a step's result, ask jojo: *"có việc gì chờ tôi duyệt không?"* (what is waiting for me?). jojo lists the steps (process, step, what it asks) and can then approve one, reject it with a note saying why, or hand in the result you dictate, in chat or in a voice call.
 - **You stay in charge.** jojo only decides when you say which decision for which step. Every decision opens the Allow / Deny dialog with the step's real name and your note, and a rejection needs a note. A command from the Hub's remote control can list steps but never decide one. It is hidden in a child's protected mode. It runs as your own account, so the Hub still decides who may act on a step. macOS and Windows.
 - **In voice calls,** this took the place of listing reminders (calls can carry only so many tools). Listing reminders still works in chat.
