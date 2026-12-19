@@ -4,10 +4,16 @@
 
 | Platform | Status | Download |
 | :--- | :--- | :--- |
-| **macOS** 12+ (Apple Silicon and Intel) | Stable, `v2.7.4` | [Latest release](https://github.com/ethando1984/JojoAgent/releases/latest) |
-| **Windows** 10 / 11 (64-bit) | **Preview** | [Windows preview release](https://github.com/ethando1984/JojoAgent/releases/tag/v2.7.4-windows-preview) |
+| **macOS** 12+ (Apple Silicon and Intel) | Stable, `v2.7.6` | [Latest release](https://github.com/ethando1984/JojoAgent/releases/latest) |
+| **Windows** 10 / 11 (64-bit) | **Preview** | [Windows preview release](https://github.com/ethando1984/JojoAgent/releases/tag/v2.7.6-windows-preview) |
 
-## ✨ What's new in v2.7.5: jojo's gentle voice
+## ✨ What's new in v2.7.6: voice calls find the right model
+- **No more "Model "jojo-voice-1" not found".** When the voice model typed in the app's settings is not the name the jojo server knows (for example the model ID `jojo-voice-1` instead of `jojo-voice`), JojoAgent now uses the matching voice model the server lists, and notes it in the console. Leaving the setting empty still lets the server pick. macOS and Windows.
+- **Fresh answers about your screen.** Each screen analysis asks the server not to reuse a cached answer, so a new screenshot always gets a new look.
+
+> The current jojo server also accepts `jojo-voice-1` by itself, so older versions work again too.
+
+### v2.7.5: jojo's gentle voice
 - **A soft, gentle female voice by default.** Voice calls now ask for a calm, warm female voice: *shimmer* on OpenAI Realtime models and *Aoede* on Gemini Live. Calls through jojo-voice use the voice your Hub sets (also soft and gentle on the current Hub). macOS and Windows.
 
 > Also new: JoJo for Android has its own download (`JoJo-android.apk`, early preview, side-load), with JoJo Guardian family protection.
@@ -153,7 +159,7 @@ Earlier: **v2.1.0** added operating apps through their accessibility tree (`desk
 **Requirements:** Windows 10 (version 2004 or later) or Windows 11, 64-bit (x64). A microphone for voice calls.
 
 ### Option 1: the installer (recommended)
-1. Download **`JojoAgent-windows-x64-v2.7.4-preview-Setup.exe`** from the [**Windows preview release**](https://github.com/ethando1984/JojoAgent/releases/tag/v2.7.4-windows-preview).
+1. Download **`JojoAgent-windows-x64-v2.7.6-preview-Setup.exe`** from the [**Windows preview release**](https://github.com/ethando1984/JojoAgent/releases/tag/v2.7.6-windows-preview).
 2. Run it. Because the preview is not code-signed, Windows SmartScreen shows a warning: choose **More info → Run anyway**.
 3. Follow the installer. It installs for your Windows account only (no administrator prompt), adds a Start menu shortcut, and installs Microsoft Edge WebView2 Runtime if your PC does not have it.
 4. JojoAgent starts with an icon in the system tray (near the clock) and the **jojo** orb at the bottom-right of the screen.
@@ -161,7 +167,7 @@ Earlier: **v2.1.0** added operating apps through their accessibility tree (`desk
 To remove it: **Settings → Apps → Installed apps → JojoAgent → Uninstall**.
 
 ### Option 2: portable `.zip`
-Download **`JojoAgent-windows-x64-v2.7.4-preview.zip`**, unzip it anywhere and run **`JojoAgent.exe`**. This needs Microsoft Edge WebView2 Runtime, which Windows 11 and most Windows 10 PCs already have.
+Download **`JojoAgent-windows-x64-v2.7.6-preview.zip`**, unzip it anywhere and run **`JojoAgent.exe`**. This needs Microsoft Edge WebView2 Runtime, which Windows 11 and most Windows 10 PCs already have.
 
 ### What is different on Windows
 - **Tray icon instead of the menu bar:** left-click the tray icon to open the chat, right-click it for the menu. The global shortcut is **`Ctrl+Alt+J`**.

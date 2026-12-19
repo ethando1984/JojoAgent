@@ -1212,7 +1212,7 @@ async function requestScreenAnalysis(question, imageDataUrl, windowText = null) 
   appendConsoleLog('info', 'VISION', `Kích thước ảnh gửi đi: ${Math.round((imageDataUrl?.length || 0) / 1024)}KB base64 (~${estTokens} context tokens, profile=${screenProfile})${windowText ? `, kèm ${windowText.length} ký tự văn bản cửa sổ` : ''}`);
   const res = await httpRequest(endpointUrl(CHAT_COMPLETIONS_PATH), {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: { 'Content-Type': 'application/json', 'X-Hyperion-Cache': 'off' },
     body: {
       model: screenAnalysisModel(),
       stream: false,
@@ -1679,9 +1679,16 @@ async function resolveVoiceModel() {
     // The gateway says which protocol a voice model speaks (voice_api); the name is only a fallback
     try {
       const res = await httpRequest(endpointUrl(VOICE_MODELS_PATH), { method: 'GET' });
-      const found = (Array.isArray(res?.data) ? res.data : []).find(x => x?.id === m);
-      if (found?.voice_api) {
-        resolvedModelCache = { id: m, voiceApi: found.voice_api };
+      const list = (Array.isArray(res?.data) ? res.data : []).filter(x => x?.id && (!x.modality || x.modality === 'voice'));
+      // The setting may hold the upstream model ID (jojo-voice-1) or another spelling of a listed
+      // name (jojo-voice): the gateway knows models by name, so map it to a listed one.
+      const norm = s => String(s || '').trim().toLowerCase();
+      const found = list.find(x => x.id === m)
+        || list.find(x => norm(x.id) === norm(m))
+        || list.find(x => norm(m).startsWith(norm(x.id)) || norm(x.id).startsWith(norm(m)));
+      if (found) {
+        if (found.id !== m) appendConsoleLog('warn', 'MODEL', `Không có model "${m}" trên máy chủ, dùng "${found.id}"`);
+        resolvedModelCache = { id: found.id, voiceApi: found.voice_api || voiceApiFromName(found.id) };
         return resolvedModelCache;
       }
     } catch (err) {
