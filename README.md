@@ -4,10 +4,18 @@
 
 | Platform | Status | Download |
 | :--- | :--- | :--- |
-| **macOS** 12+ (Apple Silicon and Intel) | Stable, `v2.7.7` | [Latest release](https://github.com/ethando1984/JojoAgent/releases/latest) |
-| **Windows** 10 / 11 (64-bit) | **Preview** | [Windows preview release](https://github.com/ethando1984/JojoAgent/releases/tag/v2.7.7-windows-preview) |
+| **macOS** 12+ (Apple Silicon and Intel) | Stable, `v2.7.8` | [Latest release](https://github.com/ethando1984/JojoAgent/releases/latest) |
+| **Windows** 10 / 11 (64-bit) | **Preview** | [Windows preview release](https://github.com/ethando1984/JojoAgent/releases/tag/v2.7.8-windows-preview) |
 
-## ✨ What's new in v2.7.7: your Claude and Codex history, and the window you are in
+## ✨ What's new in v2.7.8: record your meetings
+- **Ghi cuộc họp (record a meeting).** jojo records a meeting held in any app (Zalo, Google Meet, Teams, Zoom…) or in the room. Captions show up as people speak, and a recap is written when the meeting ends: summary, key points, decisions, action items and open questions. macOS: ◉ › **Ghi cuộc họp…**. Windows: tray › **Ghi cuộc họp…**.
+- **Two voices.** Your microphone is "Tôi" (me). The computer's sound, which is the other people in the call, is "Người khác" (others). On macOS the computer's sound needs **macOS 13+** and the *Screen & System Audio Recording* permission. The audio is never saved, only the text.
+- **On the Hub.** **Công cụ › Cuộc họp** (`/meetings`) lists your meetings with their recap and transcript. You can download them as `.md`, email them to yourself, rename them or delete them. jojo also remembers your meetings, so you can ask in any chat *"tuần trước họp chốt gì?"* (what did we decide last week?). You can switch that off per meeting.
+- **"Đang có cuộc gọi…" (a call is on).** When Zoom, Teams, Zalo, Slack, FaceTime, a browser and similar apps start using the microphone, jojo shows one notification asking whether to record. Nothing is recorded until you click it. You get one notification per call, at most once every 30 minutes per app, and you can switch it off in the menu with **Gợi ý ghi khi có cuộc gọi**. macOS 14.2+ and Windows.
+- **On Android** (JoJo 0.1.3, `JoJo-android.apk`): **Gợi ý › Ghi cuộc họp** records a meeting in the room with the phone's microphone and keeps recording with the screen off. Android does not let apps record other apps' calls.
+- Tell the people in the meeting that you are recording. jojo reminds you the first time.
+
+### v2.7.7: your Claude and Codex history, and the window you are in
 - **Your AI chat history on the Hub.** JojoAgent copies your Claude Code (`~/.claude`) and Codex (`~/.codex`) sessions, as readable Markdown, into your personal Hub workspace, folder **"Lịch sử AI"**. It keeps them up to date by itself. macOS and Windows.
 - **"How did I fix that before?"** In chat, jojo can now search that history: by what was said, by date and by app. It opens the session that matches, so you can ask *"tuần trước tôi sửa lỗi Redis AOF thế nào?"* and get the real steps. It only ever searches your own history. macOS and Windows (typed chat; voice calls are not affected).
 - **Ask Claude Desktop or ChatGPT Desktop for you.** From the Hub Playground, jojo can put a question to the Claude or ChatGPT desktop app on this computer and bring back the answer. For ChatGPT it starts the chat outside an open project, or in the project you name. macOS and Windows.
@@ -166,7 +174,7 @@ Earlier: **v2.1.0** added operating apps through their accessibility tree (`desk
 **Requirements:** Windows 10 (version 2004 or later) or Windows 11, 64-bit (x64). A microphone for voice calls.
 
 ### Option 1: the installer (recommended)
-1. Download **`JojoAgent-windows-x64-v2.7.7-preview-Setup.exe`** from the [**Windows preview release**](https://github.com/ethando1984/JojoAgent/releases/tag/v2.7.7-windows-preview).
+1. Download **`JojoAgent-windows-x64-v2.7.8-preview-Setup.exe`** from the [**Windows preview release**](https://github.com/ethando1984/JojoAgent/releases/tag/v2.7.8-windows-preview).
 2. Run it. Because the preview is not code-signed, Windows SmartScreen shows a warning: choose **More info → Run anyway**.
 3. Follow the installer. It installs for your Windows account only (no administrator prompt), adds a Start menu shortcut, and installs Microsoft Edge WebView2 Runtime if your PC does not have it.
 4. JojoAgent starts with an icon in the system tray (near the clock) and the **jojo** orb at the bottom-right of the screen.
@@ -174,7 +182,7 @@ Earlier: **v2.1.0** added operating apps through their accessibility tree (`desk
 To remove it: **Settings → Apps → Installed apps → JojoAgent → Uninstall**.
 
 ### Option 2: portable `.zip`
-Download **`JojoAgent-windows-x64-v2.7.7-preview.zip`**, unzip it anywhere and run **`JojoAgent.exe`**. This needs Microsoft Edge WebView2 Runtime, which Windows 11 and most Windows 10 PCs already have.
+Download **`JojoAgent-windows-x64-v2.7.8-preview.zip`**, unzip it anywhere and run **`JojoAgent.exe`**. This needs Microsoft Edge WebView2 Runtime, which Windows 11 and most Windows 10 PCs already have.
 
 ### What is different on Windows
 - **Tray icon instead of the menu bar:** left-click the tray icon to open the chat, right-click it for the menu. The global shortcut is **`Ctrl+Alt+J`**.
@@ -256,6 +264,12 @@ On the Hub open **Cài đặt** (Settings, `https://hub.aitech.asia/settings`), 
 - **Lời dặn thêm cho trợ lý** (extra instructions): how jojo should answer (tone, language, how to address you), up to 2000 characters. It does not change the safety rules.
 
 Every JojoAgent 2.5 signed in to your account applies them within 5 minutes. On a protected child's computer, Guardian's child mode still applies on top.
+
+### 8. Record a meeting
+Open **Ghi cuộc họp…** from the ◉ menu on macOS or the tray menu on Windows, or click the "Đang có cuộc gọi…" notification. The first time, confirm that you will tell the others. A small window shows the time and the captions every 15–20 seconds. Press **Kết thúc** (end) when the meeting is over. A minute or so later the recap appears, with buttons to copy it, save it as `.md` or open it on the Hub.
+- **macOS:** allow the microphone. For the other people's voices, also allow *Screen & System Audio Recording* (System Settings › Privacy & Security). Without it only your microphone is recorded.
+- **Windows:** no permission prompt; Windows Settings › Privacy › Microphone must allow desktop apps. The computer's sound is taken from your default call speakers or headset. With speakers on, the microphone hears the others too; the Hub leaves those repeats out of the transcript.
+- **Hub settings** (Cuộc họp page): *JoJo ghi nhớ các cuộc họp mới* (jojo remembers new meetings) and *Gửi biên bản qua email cho tôi* (email me the recap, sent only to your account's own address).
 
 ---
 
