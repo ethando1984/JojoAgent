@@ -4,8 +4,12 @@
 
 | Platform | Status | Download |
 | :--- | :--- | :--- |
-| **macOS** 12+ (Apple Silicon and Intel) | Stable, `v2.7.9` | [Latest release](https://github.com/ethando1984/JojoAgent/releases/latest) |
-| **Windows** 10 / 11 (64-bit) | **Preview** | [Windows preview release](https://github.com/ethando1984/JojoAgent/releases/tag/v2.7.9-windows-preview) |
+| **macOS** 12+ (Apple Silicon and Intel) | Stable, `v2.7.10` | [Latest release](https://github.com/ethando1984/JojoAgent/releases/latest) |
+| **Windows** 10 / 11 (64-bit) | **Preview** | [Windows preview release](https://github.com/ethando1984/JojoAgent/releases/tag/v2.7.10-windows-preview) |
+
+## ✨ What's new in v2.7.10: Ghi cuộc họp as a side panel
+- **A tall panel at the right edge.** **Ghi cuộc họp** now opens as a panel docked at the right of the screen, next to your call. It has a quiet header with the clock and a close button, and a big centred "jojo đang lắng nghe…" until the first captions arrive. Captions and the recap fill the middle. Rounded buttons and a status bar sit at the bottom over a soft teal glow. It follows light or dark mode. macOS and Windows.
+- **Windows:** the panel has no border and rounded corners on Windows 11. Drag its background to move it and its edges to resize it. Each button now runs once (before, **Mở trên Hub** opened two tabs).
 
 ## ✨ What's new in v2.7.9: transcript button in the chat bar
 - **Transcript button 💬.** The chat bar now has a captions button right beside the voice button. Click it to open **Ghi cuộc họp** (live captions and a recap) without going through the menu. It stays there while you type, next to the send button. macOS and Windows.
@@ -177,7 +181,7 @@ Earlier: **v2.1.0** added operating apps through their accessibility tree (`desk
 **Requirements:** Windows 10 (version 2004 or later) or Windows 11, 64-bit (x64). A microphone for voice calls.
 
 ### Option 1: the installer (recommended)
-1. Download **`JojoAgent-windows-x64-v2.7.9-preview-Setup.exe`** from the [**Windows preview release**](https://github.com/ethando1984/JojoAgent/releases/tag/v2.7.9-windows-preview).
+1. Download **`JojoAgent-windows-x64-v2.7.10-preview-Setup.exe`** from the [**Windows preview release**](https://github.com/ethando1984/JojoAgent/releases/tag/v2.7.10-windows-preview).
 2. Run it. Because the preview is not code-signed, Windows SmartScreen shows a warning: choose **More info → Run anyway**.
 3. Follow the installer. It installs for your Windows account only (no administrator prompt), adds a Start menu shortcut, and installs Microsoft Edge WebView2 Runtime if your PC does not have it.
 4. JojoAgent starts with an icon in the system tray (near the clock) and the **jojo** orb at the bottom-right of the screen.
@@ -185,7 +189,7 @@ Earlier: **v2.1.0** added operating apps through their accessibility tree (`desk
 To remove it: **Settings → Apps → Installed apps → JojoAgent → Uninstall**.
 
 ### Option 2: portable `.zip`
-Download **`JojoAgent-windows-x64-v2.7.9-preview.zip`**, unzip it anywhere and run **`JojoAgent.exe`**. This needs Microsoft Edge WebView2 Runtime, which Windows 11 and most Windows 10 PCs already have.
+Download **`JojoAgent-windows-x64-v2.7.10-preview.zip`**, unzip it anywhere and run **`JojoAgent.exe`**. This needs Microsoft Edge WebView2 Runtime, which Windows 11 and most Windows 10 PCs already have.
 
 ### What is different on Windows
 - **Tray icon instead of the menu bar:** left-click the tray icon to open the chat, right-click it for the menu. The global shortcut is **`Ctrl+Alt+J`**.
