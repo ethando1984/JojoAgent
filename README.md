@@ -4,8 +4,13 @@
 
 | Platform | Status | Download |
 | :--- | :--- | :--- |
-| **macOS** 12+ (Apple Silicon and Intel) | Stable, `v2.7.11` | [Latest release](https://github.com/ethando1984/JojoAgent/releases/latest) |
-| **Windows** 10 / 11 (64-bit) | **Preview** | [Windows preview release](https://github.com/ethando1984/JojoAgent/releases/tag/v2.7.11-windows-preview) |
+| **macOS** 12+ (Apple Silicon and Intel) | Stable, `v2.7.12` | [Latest release](https://github.com/ethando1984/JojoAgent/releases/latest) |
+| **Windows** 10 / 11 (64-bit) | **Preview** | [Windows preview release](https://github.com/ethando1984/JojoAgent/releases/tag/v2.7.12-windows-preview) |
+
+## 🔐 What's new in v2.7.12: two-step sign-in
+- **A field for the code.** If your account asks for a code after the password, jojo now shows a field for it. Enter the 6 digits from your authenticator app, or a backup code. If the code is wrong, you only type the code again. macOS, Windows and Android (JoJo 0.1.4).
+- **Update before you turn two-step sign-in on.** Older versions have no field for the code, so they cannot sign in to an account that uses it.
+- **Signing out ends the session on the Hub**, not only on your device.
 
 ## 🛠️ v2.7.11: meeting recording no longer crashes at the end
 - **Fix (macOS).** jojo could quit while writing the recap after you pressed **Kết thúc và tóm tắt** (2.7.8–2.7.10). The recording itself was kept on the Hub. Update if you record meetings on a Mac.
@@ -158,7 +163,7 @@ Earlier: **v2.1.0** added operating apps through their accessibility tree (`desk
 
 <p align="center"><img src="docs/03-confirm-dialog.png" alt="Confirmation dialog for adding a calendar event" width="360"></p>
 
-**Sign-in and invites:** the password is sent once, and the token is kept in the macOS Keychain (on Windows, encrypted with DPAPI). No account yet? The sign-in window has a **"Chưa có tài khoản? Xin lời mời →"** link to the invite page on the Hub: enter your email, and an administrator reviews the request, creates your account and sends you the sign-in details.
+**Sign-in and invites:** the password is sent to the Hub only to sign in and is not stored, and the token is kept in the macOS Keychain (on Windows, encrypted with DPAPI). No account yet? The sign-in window has a **"Chưa có tài khoản? Xin lời mời →"** link to the invite page on the Hub: enter your email, and an administrator reviews the request, creates your account and sends you the sign-in details.
 
 ---
 
@@ -184,7 +189,7 @@ Earlier: **v2.1.0** added operating apps through their accessibility tree (`desk
 **Requirements:** Windows 10 (version 2004 or later) or Windows 11, 64-bit (x64). A microphone for voice calls.
 
 ### Option 1: the installer (recommended)
-1. Download **`JojoAgent-windows-x64-v2.7.11-preview-Setup.exe`** from the [**Windows preview release**](https://github.com/ethando1984/JojoAgent/releases/tag/v2.7.11-windows-preview).
+1. Download **`JojoAgent-windows-x64-v2.7.12-preview-Setup.exe`** from the [**Windows preview release**](https://github.com/ethando1984/JojoAgent/releases/tag/v2.7.12-windows-preview).
 2. Run it. Because the preview is not code-signed, Windows SmartScreen shows a warning: choose **More info → Run anyway**.
 3. Follow the installer. It installs for your Windows account only (no administrator prompt), adds a Start menu shortcut, and installs Microsoft Edge WebView2 Runtime if your PC does not have it.
 4. JojoAgent starts with an icon in the system tray (near the clock) and the **jojo** orb at the bottom-right of the screen.
@@ -192,7 +197,7 @@ Earlier: **v2.1.0** added operating apps through their accessibility tree (`desk
 To remove it: **Settings → Apps → Installed apps → JojoAgent → Uninstall**.
 
 ### Option 2: portable `.zip`
-Download **`JojoAgent-windows-x64-v2.7.11-preview.zip`**, unzip it anywhere and run **`JojoAgent.exe`**. This needs Microsoft Edge WebView2 Runtime, which Windows 11 and most Windows 10 PCs already have.
+Download **`JojoAgent-windows-x64-v2.7.12-preview.zip`**, unzip it anywhere and run **`JojoAgent.exe`**. This needs Microsoft Edge WebView2 Runtime, which Windows 11 and most Windows 10 PCs already have.
 
 ### What is different on Windows
 - **Tray icon instead of the menu bar:** left-click the tray icon to open the chat, right-click it for the menu. The global shortcut is **`Ctrl+Alt+J`**.

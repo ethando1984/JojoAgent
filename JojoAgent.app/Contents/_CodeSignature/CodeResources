@@ -14,7 +14,7 @@
 		</data>
 		<key>Resources/index.html</key>
 		<data>
-		4yRnkhGhu0E1c317EwpSRwcKLzo=
+		KlRJB35mntSvDg5JBQknrlSOQAs=
 		</data>
 		<key>Resources/scitext.js</key>
 		<data>
@@ -45,7 +45,7 @@
 		<dict>
 			<key>cdhash</key>
 			<data>
-			+WZbhQBlqQAZW0nHnGc2zr1EiXg=
+			4Xee8/XZ1WqWneBp788qTAeUYJI=
 			</data>
 			<key>requirement</key>
 			<string>identifier "jojo-guardian-system" and certificate leaf = H"faa4a3450860452a6bf01577ce4c0fc918eda2c5"</string>
@@ -54,7 +54,7 @@
 		<dict>
 			<key>cdhash</key>
 			<data>
-			srjhjRH7L1Uils6lxZsjDLDV+0k=
+			ctgPvFIuIIHSvtpOQ8iySsLijOA=
 			</data>
 			<key>requirement</key>
 			<string>identifier "jojo-guardian-watch" and certificate leaf = H"faa4a3450860452a6bf01577ce4c0fc918eda2c5"</string>
@@ -77,7 +77,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			/rUPxOQ8Xv4Z+6PBU2QBEXK6rsx1Mx5/H4zS9W8kNGc=
+			l9CLvaRtyPoFM4gIDLiNKP1slnQHcJY5/qElIyeVKXs=
 			</data>
 		</dict>
 		<key>Resources/scitext.js</key>

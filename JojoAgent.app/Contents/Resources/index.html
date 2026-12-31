@@ -224,6 +224,7 @@ body:not(.mini) #chat-panel{
     <input id="auth-token" type="password" placeholder="Token / API Key (sk-... hoặc JWT)" autocomplete="off">
     <input id="auth-user" type="text" placeholder="Hoặc Username / Email" autocomplete="username">
     <input id="auth-pass" type="password" placeholder="Mật khẩu (nếu đăng nhập)" autocomplete="current-password">
+    <input id="auth-code" type="text" placeholder="Mã xác thực 6 số hoặc mã dự phòng" autocomplete="one-time-code" hidden>
     <input id="auth-model" type="text" placeholder="Model (tự động: gpt-live-1, gpt-realtime)">
     <div class="auth-actions">
       <button type="button" id="auth-cancel">Hủy</button>
@@ -1055,6 +1056,7 @@ async function httpRequest(url, options = {}) {
     appendConsoleLog('error', 'API', `✗ ${resp.status} ${method} ${shortUrl} (${elapsed}ms) — ${errText}`);
     const err = new Error(errText);
     err.status = resp.status;
+    err.code = parsed?.error?.code ?? parsed?.code;
     throw err;
   }
   appendConsoleLog('info', 'API', `← ${resp.status} ${method} ${shortUrl} (${elapsed}ms)`);
@@ -2981,7 +2983,16 @@ function openAuthModal(autoStart = false) {
   $('#auth-model').value = config.model || '';
   $('#auth-modal').classList.add('open');
 }
+// Two-step sign-in: the server asked for a code, or did not take the one it got. The password is put back for the next try.
+function askForCode(password) {
+  $('#auth-pass').value = password;
+  $('#auth-code').hidden = false;
+  $('#auth-code').focus();
+}
 function closeAuthModal() {
+  $('#auth-pass').value = '';
+  $('#auth-code').value = '';
+  $('#auth-code').hidden = true;
   $('#auth-modal').classList.remove('open');
 }
 $('#config-btn').onclick = () => {
@@ -2997,16 +3008,19 @@ $('#auth-form').onsubmit = async e => {
   const enteredToken = $('#auth-token').value.trim();
   const enteredUser = $('#auth-user').value.trim();
   const enteredPass = $('#auth-pass').value;
+  const enteredCode = $('#auth-code').value.trim();
   const enteredModel = $('#auth-model').value.trim();
   $('#auth-token').value = '';
   $('#auth-pass').value = '';
+  $('#auth-code').value = '';
   try {
     if (window.webkit?.messageHandlers?.authAction?.postMessage) {
       // Native: credentials go straight to the host, which logs in and stores the token in the Keychain.
       const payload = !enteredToken && enteredUser && enteredPass
-        ? { action: 'login', username: enteredUser, password: enteredPass, model: enteredModel }
+        ? { action: 'login', username: enteredUser, password: enteredPass, ...(enteredCode ? { code: enteredCode } : {}), model: enteredModel }
         : { action: 'setToken', token: enteredToken, model: enteredModel };
       const res = await window.webkit.messageHandlers.authAction.postMessage(payload);
+      if (res?.needsCode) askForCode(enteredPass);
       if (!res?.ok) throw new Error(res?.error || 'Đăng nhập thất bại');
       closeAuthModal();
       window.aiHubSetConfig(res, pendingAutoStart);
@@ -3017,7 +3031,7 @@ $('#auth-form').onsubmit = async e => {
       const loginRes = await httpRequest(endpointUrl(AUTH_LOGIN_PATH), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: { username: enteredUser, password: enteredPass },
+        body: { username: enteredUser, password: enteredPass, ...(enteredCode ? { code: enteredCode } : {}) },
       });
       finalToken = loginRes?.access_token || '';
     }
@@ -3025,6 +3039,7 @@ $('#auth-form').onsubmit = async e => {
     closeAuthModal();
     window.aiHubSetConfig({ model: enteredModel, baseUrl: config.baseUrl }, pendingAutoStart);
   } catch (err) {
+    if (err?.code === 'two_step_required' || err?.code === 'wrong_code') askForCode(enteredPass);
     window.aiHubShowError(err?.message || 'Đăng nhập thất bại');
   }
 };
