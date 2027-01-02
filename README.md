@@ -4,10 +4,15 @@
 
 | Platform | Status | Download |
 | :--- | :--- | :--- |
-| **macOS** 12+ (Apple Silicon and Intel) | Stable, `v2.7.12` | [Latest release](https://github.com/ethando1984/JojoAgent/releases/latest) |
-| **Windows** 10 / 11 (64-bit) | **Preview** | [Windows preview release](https://github.com/ethando1984/JojoAgent/releases/tag/v2.7.12-windows-preview) |
+| **macOS** 12+ (Apple Silicon and Intel) | Stable, `v2.7.13` | [Latest release](https://github.com/ethando1984/JojoAgent/releases/latest) |
+| **Windows** 10 / 11 (64-bit) | **Preview** | [Windows preview release](https://github.com/ethando1984/JojoAgent/releases/tag/v2.7.13-windows-preview) |
 
-## 🔐 What's new in v2.7.12: two-step sign-in
+## 🔑 What's new in v2.7.13: sign in with HyperionID
+- **Sign in with HyperionID.** The sign-in window has a new button, **Đăng nhập bằng HyperionID**. It opens the sign-in page in your browser and brings you back to jojo, so jojo never sees your password. If you are already signed in to the Hub in that browser, you only confirm that jojo may sign in. macOS, Windows and Android (JoJo 0.1.5).
+- **One sign-in for the browser and jojo.** Signing out in one place signs you out in the other.
+- **Nothing else changes.** Your username and password, and API keys, still work.
+
+## 🔐 v2.7.12: two-step sign-in
 - **A field for the code.** If your account asks for a code after the password, jojo now shows a field for it. Enter the 6 digits from your authenticator app, or a backup code. If the code is wrong, you only type the code again. macOS, Windows and Android (JoJo 0.1.4).
 - **Update before you turn two-step sign-in on.** Older versions have no field for the code, so they cannot sign in to an account that uses it.
 - **Signing out ends the session on the Hub**, not only on your device.
@@ -189,7 +194,7 @@ Earlier: **v2.1.0** added operating apps through their accessibility tree (`desk
 **Requirements:** Windows 10 (version 2004 or later) or Windows 11, 64-bit (x64). A microphone for voice calls.
 
 ### Option 1: the installer (recommended)
-1. Download **`JojoAgent-windows-x64-v2.7.12-preview-Setup.exe`** from the [**Windows preview release**](https://github.com/ethando1984/JojoAgent/releases/tag/v2.7.12-windows-preview).
+1. Download **`JojoAgent-windows-x64-v2.7.13-preview-Setup.exe`** from the [**Windows preview release**](https://github.com/ethando1984/JojoAgent/releases/tag/v2.7.13-windows-preview).
 2. Run it. Because the preview is not code-signed, Windows SmartScreen shows a warning: choose **More info → Run anyway**.
 3. Follow the installer. It installs for your Windows account only (no administrator prompt), adds a Start menu shortcut, and installs Microsoft Edge WebView2 Runtime if your PC does not have it.
 4. JojoAgent starts with an icon in the system tray (near the clock) and the **jojo** orb at the bottom-right of the screen.
@@ -197,7 +202,7 @@ Earlier: **v2.1.0** added operating apps through their accessibility tree (`desk
 To remove it: **Settings → Apps → Installed apps → JojoAgent → Uninstall**.
 
 ### Option 2: portable `.zip`
-Download **`JojoAgent-windows-x64-v2.7.12-preview.zip`**, unzip it anywhere and run **`JojoAgent.exe`**. This needs Microsoft Edge WebView2 Runtime, which Windows 11 and most Windows 10 PCs already have.
+Download **`JojoAgent-windows-x64-v2.7.13-preview.zip`**, unzip it anywhere and run **`JojoAgent.exe`**. This needs Microsoft Edge WebView2 Runtime, which Windows 11 and most Windows 10 PCs already have.
 
 ### What is different on Windows
 - **Tray icon instead of the menu bar:** left-click the tray icon to open the chat, right-click it for the menu. The global shortcut is **`Ctrl+Alt+J`**.
@@ -233,7 +238,7 @@ The steps below describe the macOS app. On Windows the same features are reached
 ### 1. Sign in / first-time setup
 1. When the app opens, the **JojoAgent** **◉** icon appears in the menu bar (top right of the screen) and the **jojo** orb at the bottom of the screen.
 2. **Right-click** the **◉** icon (or press **`⌘,`**) and choose **Tài khoản…** (Account…).
-3. Enter your **AitechAsia** **username and password** (or a **token / API key**), then confirm.
+3. Click **Đăng nhập bằng HyperionID**, sign in on the page that opens in your browser and confirm. Or enter your **AitechAsia** **username and password** (or a **token / API key**), then confirm.
 4. No account yet? Click **Chưa có tài khoản? Xin lời mời →** in the same window. It opens the Hub's invite page; enter your email and wait for an administrator to approve it. You then receive your username, password and API token (by email when the Hub has email set up).
 
 ### 2. Talk by voice
